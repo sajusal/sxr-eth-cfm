@@ -1,0 +1,15 @@
+name: vmx
+
+prefix: ""
+topology:
+  nodes:
+    srl:
+      kind: nokia_srlinux
+      image: ghcr.io/nokia/srlinux:25.7.1
+      type: sxr-1x-44s
+      license: license-srlinux257.txt
+    vmx:
+      kind: juniper_vmx
+      image: junos:23.2R1
+  links:
+    - endpoints: ["srl:e1-1", "vmx:ge-0/0/2"]
